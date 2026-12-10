@@ -1,26 +1,98 @@
-export interface Project {
-  slug: string
-  title: string
-  description: string
-  longDescription: string
-  technologies: string[]
-  githubLink: string
-  liveLink: string
-  webAppLink?: string
-  featured: boolean
-  isMyProduct?: boolean
-  year: string
-  metrics?: Record<string, string>
-  features?: string[]
-  architecture?: string[]
-  highlights?: string[]
-  category: string
-}
-
-export const projects: Project[] = []
-
-export const getFeaturedProjects = (): Project[] => projects.filter((p) => p.featured)
-export const getOtherProjects = (): Project[] => projects.filter((p) => !p.featured)
-export const getProjectBySlug = (slug: string): Project | undefined =>
-  projects.find((p) => p.slug === slug)
-export const getAllProjectSlugs = (): string[] => projects.map((p) => p.slug)
+export const projects = [
+  {
+    slug: 'erp-evolution',
+    title: 'ERP Evolution',
+    company: 'Meissasoft',
+    period: 'Sep 2024 – Oct 2026',
+    summary: 'Building distributed capabilities for an enterprise resource planning platform.',
+    contribution: 'Architected and delivered ERP services using .NET Aspire, microservices, a backend-for-frontend, and FastEndpoints. Used Keycloak for identity and PostgreSQL for storage.',
+    outcome: 'Distributed ERP capabilities delivered',
+    context: 'Composable data transfer objects supported API design, and audit logging recorded system activity.',
+    stack: ['.NET Aspire', 'FastEndpoints', 'Keycloak', 'PostgreSQL'],
+  },
+  {
+    slug: 'aro-digital',
+    title: 'ARO Digital Booking Engine',
+    company: 'Meissasoft',
+    period: 'Sep 2024 – Oct 2026',
+    summary: 'Modernizing a hotel booking engine into an API-driven .NET platform.',
+    contribution: 'Worked on the .NET modernization with a Blazor administration interface and a React booking experience.',
+    outcome: 'An API-driven booking platform',
+    context: 'The modernized platform supports separate interfaces for administrators and guests.',
+    stack: ['.NET', 'Blazor', 'React'],
+  },
+  {
+    slug: 'ai-workout-logger',
+    title: 'AI Workout Logger & Training Assistant',
+    company: 'Personal RAG prototype',
+    summary: 'Exploring retrieval-augmented generation for a collection of training documents.',
+    contribution: 'Implemented Markdown ingestion, chunking, embedding generation, and similarity-based retrieval with Qdrant. Tested local embedding and language models through Ollama.',
+    outcome: 'Semantic retrieval tested locally',
+    context: 'Inspected similarity scores and retrieved excerpts to evaluate how well the prototype surfaced relevant training passages.',
+    stack: ['ASP.NET Core', 'Ollama', 'Qdrant', 'PostgreSQL'],
+  },
+  {
+    slug: 'salesassist',
+    title: 'SalesAssist Platform',
+    company: 'Raheem Solutions',
+    period: 'Jan 2021 – Jan 2023',
+    summary: 'Delivering a cloud-based sales and distribution system with automated reporting.',
+    contribution: 'Delivered the sales platform and used Telerik to automate recurring report generation.',
+    outcome: '50% less manual reporting effort',
+    context: 'The platform also reduced client costs by 30% compared with the existing sales and distribution systems.',
+    stack: ['.NET', 'Telerik'],
+  },
+  {
+    slug: 'erp-and-promotion-engine',
+    title: 'FMCG Promotion Engine',
+    company: 'Meissasoft',
+    period: 'Sep 2024 – Oct 2026',
+    summary: 'Developing a promotion engine for fast-moving consumer goods workflows.',
+    contribution: 'Built the engine and synchronization APIs to automate data integration.',
+    outcome: '40% less manual integration effort',
+    context: 'API-driven synchronization reduced manual work in moving data between systems.',
+    stack: ['.NET', 'Web API'],
+  },
+  {
+    slug: 'kulcha',
+    title: 'Kulcha Social App',
+    company: 'Raheem Solutions',
+    period: 'Feb 2023 – Aug 2024',
+    summary: 'Improving a social app that helps people find nearby places.',
+    contribution: 'Led work on data loading and location accuracy and coordinated AWS deployments and integrations across teams.',
+    outcome: '25% improvement in load times and location accuracy',
+    context: 'The optimization focused on making nearby results faster and more accurate.',
+    stack: ['AWS', 'Location services'],
+  },
+  {
+    slug: 'nestle-sales-tools',
+    title: 'Nestlé Sales Tools',
+    company: 'Techlogix',
+    period: 'Jun 2017 – Dec 2020',
+    summary: 'Automating order synchronization and moving claims management to the web.',
+    contribution: 'Developed a Web API for order synchronization and built a claims portal to replace the Excel-based workflow.',
+    outcome: '35% less time to process orders',
+    context: 'The integration automated order synchronization, and the portal gave teams a web-based claims workflow.',
+    stack: ['.NET', 'Web API'],
+  },
+  {
+    slug: 'carbell',
+    title: 'CarBell',
+    company: 'Personal project',
+    summary: 'A QR-based parking notifier for contacting vehicle owners.',
+    contribution: 'Designed the Android application with a .NET Web API, PostgreSQL, and Firebase Cloud Messaging.',
+    outcome: 'Contact through a QR scan',
+    context: 'Drivers can alert vehicle owners while keeping personal phone numbers private.',
+    stack: ['.NET Web API', 'PostgreSQL', 'Firebase Cloud Messaging', 'Android'],
+  },
+  {
+    slug: 'belongly',
+    title: 'Belongly',
+    company: 'Personal project',
+    summary: 'An Android app for tracking personal belongings.',
+    contribution: 'Developed a tracker for item locations and lending history with local-first storage.',
+    outcome: 'Item and lending history on the device',
+    context: 'The app keeps track of where items are stored and which ones have been lent out.',
+    stack: ['Android', 'Local-first storage'],
+  },
+]

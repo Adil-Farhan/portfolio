@@ -1,14 +1,7 @@
-import type { Metadata } from 'next'
+import { pageMetadata } from '../site-metadata'
 
-export const metadata: Metadata = {
-  title: 'About | Adil Farhan',
-  description: 'About Adil Farhan - Software Engineer with 8+ years in C# and .NET.',
-}
+export const metadata = pageMetadata('/about', 'Experience | Adil Farhan, Senior .NET Engineer', 'Adil Farhan’s career in .NET engineering and technical leadership at Meissasoft, Raheem Solutions, and Techlogix.')
 
-export default function AboutLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
-  return <>{children}</>
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return children
 }

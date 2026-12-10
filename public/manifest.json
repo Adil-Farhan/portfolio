@@ -1,7 +1,7 @@
 {
-  "name": "Adil Farhan - Software Engineer",
+  "name": "Adil Farhan – Senior .NET Engineer",
   "short_name": "Adil Farhan",
-  "description": "Portfolio of Adil Farhan - Software Engineer specializing in C# and .NET",
+  "description": "Portfolio of Adil Farhan, Senior .NET Engineer and Technical Lead.",
   "icons": [
     {
       "src": "/logo.png",
@@ -9,8 +9,8 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#000000",
-  "background_color": "#000000",
+  "theme_color": "#101019",
+  "background_color": "#101019",
   "display": "standalone",
   "start_url": "/",
   "scope": "/"
