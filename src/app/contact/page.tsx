@@ -11,7 +11,7 @@ export default function ContactPage() {
         <p className="intro-copy">Based in Lahore, Pakistan. Reach out about senior .NET roles, ERP projects, backend modernization, or a document retrieval prototype.</p>
       </header>
       <div className="contact-grid">
-        <section className="panel contact-panel" aria-labelledby="message-title">
+        <section className="panel contact-panel" aria-labelledby="message-title" data-reveal>
           <h2 id="message-title">Send a message</h2>
           <form className="contact-form" action={`https://formsubmit.co/${encodeURIComponent(formRecipient)}`} method="post">
             <label htmlFor="contact-name">Name</label>
@@ -25,7 +25,7 @@ export default function ContactPage() {
             <button className="primary-action" type="submit">Send message</button>
           </form>
         </section>
-        <section className="panel contact-panel" aria-labelledby="linkedin-title">
+        <section className="panel contact-panel" aria-labelledby="linkedin-title" data-reveal>
           <h2 id="linkedin-title">Connect on LinkedIn</h2>
           <p>For project inquiries, share a brief overview of the system, the work you need, and your timeline.</p>
           <div className="actions">

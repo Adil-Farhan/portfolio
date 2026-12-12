@@ -3,7 +3,7 @@ import CareerTimeline from '@/components/CareerTimeline'
 import CodePreview from '@/components/CodePreview'
 import { stack } from '@/data/experience'
 import { projects } from '@/data/projects'
-import { linkedInUrl, pageMetadata, siteUrl } from './site-metadata'
+import { linkedInUrl, pageMetadata, profileImage, siteUrl } from './site-metadata'
 
 export const metadata = pageMetadata(
   '/',
@@ -20,7 +20,7 @@ const profile = {
     name: 'Adil Farhan',
     jobTitle: 'Senior .NET Engineer and Technical Lead',
     url: siteUrl + '/',
-    image: siteUrl + '/adil-farhan-hero.jpg',
+    image: siteUrl + profileImage.src,
     sameAs: [linkedInUrl],
   },
 }
@@ -52,18 +52,16 @@ export default function HomePage() {
           <figure className="hero-portrait">
             <div className="portrait-frame">
               <Image
-                src="/adil-farhan-cinematic-hero.png"
+                {...profileImage}
                 alt="Portrait of Adil Farhan"
-                width={1672}
-                height={941}
-                sizes="(max-width: 780px) 90vw, 420px"
+                sizes="(max-width: 780px) 90vw, 410px"
                 preload
               />
             </div>
             <figcaption><span aria-hidden="true">{'//'}</span> Lahore, Pakistan</figcaption>
           </figure>
         </section>
-        <dl className="shell proof-strip">
+        <dl className="shell proof-strip" data-reveal>
           <div><dt>Enterprise software</dt><dd>Since 2017</dd></div>
           <div><dt>Promotion data integration</dt><dd>40% less manual effort</dd></div>
           <div><dt>SalesAssist reporting</dt><dd>50% less manual effort</dd></div>

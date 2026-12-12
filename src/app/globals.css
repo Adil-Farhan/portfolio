@@ -73,12 +73,10 @@ main { min-height: 68vh; }
   width: min(100%, 410px);
   align-self: start;
   justify-self: end;
-  animation: arrive .7s .12s ease-out both;
 }
 .portrait-frame {
   position: relative;
   overflow: hidden;
-  isolation: isolate;
   aspect-ratio: 1 / 1;
   border: 1px solid #625487;
   border-radius: 1rem;
@@ -89,11 +87,11 @@ main { min-height: 68vh; }
 .portrait-frame::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, #101019d9 0%, transparent 36%);
+  background: linear-gradient(0deg, #101019c9, transparent 33%);
   content: "";
   pointer-events: none;
 }
-.hero-portrait figcaption { position: absolute; inset: auto 1rem 1rem; color: var(--ink); font: .8rem/1.5 var(--mono); }
+.hero-portrait figcaption { position: absolute; inset: auto 1rem 1rem; color: var(--ink); font: .8rem/1.5 var(--mono); text-shadow: 0 2px 8px #101019; }
 .hero-portrait figcaption span { color: var(--accent); }
 .actions, .section-heading, .closing { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.4rem; }
 .actions { margin-top: 1.7rem; }
@@ -131,7 +129,8 @@ main { min-height: 68vh; }
 .code-property span { color: var(--accent); }
 .code-link { display: inline-block; margin-top: .6rem; color: var(--violet); text-decoration: underline; text-underline-offset: .22em; }
 .code-profile { border-top: 1px solid var(--line); }
-.code-profile img { width: 2.65rem; height: 2.65rem; border-radius: .35rem; object-fit: cover; object-position: 50% 29%; }
+.code-avatar { position: relative; flex: 0 0 2.65rem; height: 2.65rem; overflow: hidden; border-radius: .35rem; }
+.code-avatar img { position: absolute; left: 50%; top: 50%; width: auto; max-width: none; height: 6.4rem; transform: translate(-72%, -23%); }
 .code-profile p { font: .79rem/1.5 system-ui, sans-serif; }
 
 .section-block { padding-block: clamp(3rem, 7vw, 6rem); border-top: 1px solid var(--line); }
@@ -197,11 +196,50 @@ main { min-height: 68vh; }
 @keyframes cursor { 50% { border-right-color: transparent; } }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  .will-reveal { opacity: 0; transform: translateY(15px); transition: opacity .5s ease-out, transform .5s ease-out; }
+  .panel, .code-window, .proof-strip { transition: transform .25s ease-out, box-shadow .25s ease-out, border-color .25s ease-out; }
+  .will-reveal {
+    opacity: 0;
+    transform: perspective(760px)
+      translate3d(var(--enter-x, 0), var(--enter-y, 22px), var(--enter-z, -48px))
+      rotateX(var(--enter-pitch, 7deg))
+      rotateY(var(--enter-yaw, 0deg));
+    transition: opacity .42s ease-out, transform .68s cubic-bezier(.18, .76, .25, 1);
+    transition-delay: var(--enter-delay, 0ms);
+  }
+  :is(.project-card, .case-study, .contact-panel, .about-code).will-reveal {
+    --enter-z: -110px;
+    --enter-pitch: 12deg;
+    --enter-yaw: -12deg;
+  }
+  :is(.project-grid, .capability-grid, .contact-grid, .case-list) > .will-reveal:nth-child(even) {
+    --enter-yaw: 12deg;
+    --enter-delay: 85ms;
+  }
+  .capability-grid > .will-reveal:nth-child(3) { --enter-delay: 150ms; }
+  .career-entry.will-reveal {
+    --enter-x: -22px;
+    --enter-y: 8px;
+    --enter-pitch: 2deg;
+    --enter-yaw: -15deg;
+    transform-origin: left center;
+  }
+  .stack-row.will-reveal {
+    --enter-y: 12px;
+    --enter-pitch: 16deg;
+  }
   .will-reveal.is-visible, .will-reveal:focus-within, .will-reveal:target { opacity: 1; transform: none; }
+  .will-reveal:focus-within, .will-reveal:target { transition: none; }
+  [data-depth-active],
+  .will-reveal.is-visible[data-depth-active] {
+    transform: perspective(900px) rotateX(var(--depth-x)) rotateY(var(--depth-y));
+    transition: transform .25s ease-out, box-shadow .25s ease-out, border-color .25s ease-out;
+    box-shadow: 0 13px 32px #0a081455;
+    border-color: #716691;
+    background-image: radial-gradient(ellipse at var(--light-x) var(--light-y), #ac91f81c, transparent 75%);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-copy, .hero-portrait, .code-window, .code-listing, .typing-line { animation: none; }
+  .hero-copy, .code-window, .code-listing, .typing-line { animation: none; }
 }
 @media (max-width: 780px) {
   .hero, .about-grid, .capability-grid, .contact-grid { grid-template-columns: 1fr; }

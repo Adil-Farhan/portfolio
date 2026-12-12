@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Image from 'next/image'
+import { profileImage } from '@/app/site-metadata'
 
 const files = [
   {
@@ -58,7 +59,7 @@ export default function CodePreview() {
         <a className="code-link" href={file.link}>{file.action} <span aria-hidden="true">↗</span></a>
       </div>
       <div className="code-profile">
-        <Image src="/adil-farhan-hero.jpg" alt="" width={44} height={44} />
+        <span className="code-avatar"><Image {...profileImage} alt="" /></span>
         <div><strong>Adil Farhan</strong><p>Technical Lead · Lahore, Pakistan</p></div>
       </div>
     </div>
