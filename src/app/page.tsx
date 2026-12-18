@@ -3,7 +3,7 @@ import CareerTimeline from '@/components/CareerTimeline'
 import CodePreview from '@/components/CodePreview'
 import { stack } from '@/data/experience'
 import { projects } from '@/data/projects'
-import { linkedInUrl, pageMetadata, profileImage, siteUrl } from './site-metadata'
+import { linkedInUrl, pageMetadata, pageUrl, profileImage, siteUrl } from './site-metadata'
 
 export const metadata = pageMetadata(
   '/',
@@ -14,12 +14,12 @@ export const metadata = pageMetadata(
 const profile = {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
-  url: siteUrl + '/',
+  url: pageUrl('/'),
   mainEntity: {
     '@type': 'Person',
     name: 'Adil Farhan',
     jobTitle: 'Senior .NET Engineer and Technical Lead',
-    url: siteUrl + '/',
+    url: pageUrl('/'),
     image: siteUrl + profileImage.src,
     sameAs: [linkedInUrl],
   },
