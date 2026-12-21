@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
+import { heroImages, heroImageSize } from '@/data/profile'
 
 export const siteUrl = 'https://adilfarhan.com'
 export const linkedInUrl = 'https://www.linkedin.com/in/adil-farhan1453'
 export const publicPaths = ['/', '/projects', '/about', '/contact'] as const
-export const profileImage = { src: '/adil-farhan-cinematic-hero.png', width: 1672, height: 941 }
 
 type PublicPath = typeof publicPaths[number]
 
@@ -13,10 +13,10 @@ export function pageUrl(path: PublicPath): string {
 
 export function pageMetadata(path: PublicPath, title: string, description: string): Metadata {
   const url = pageUrl(path)
+  const hero = path === '/about' ? heroImages.lead : heroImages.engineer
   const image = {
-    url: siteUrl + profileImage.src,
-    width: profileImage.width,
-    height: profileImage.height,
+    url: siteUrl + hero.webp,
+    ...heroImageSize,
     alt: 'Adil Farhan',
   }
   return {

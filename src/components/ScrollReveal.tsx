@@ -17,8 +17,10 @@ export default function ScrollReveal() {
 
     const elements = document.querySelectorAll('[data-reveal]')
     elements.forEach((element) => {
-      element.classList.add('will-reveal')
-      observer.observe(element)
+      if (element.getBoundingClientRect().top >= window.innerHeight) {
+        element.classList.add('will-reveal')
+        observer.observe(element)
+      }
     })
 
     return () => {

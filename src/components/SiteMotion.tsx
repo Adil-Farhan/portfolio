@@ -40,19 +40,32 @@ export default function SiteMotion() {
       })
     }
 
-    window.addEventListener('pointermove', pointer, { passive: true })
-    window.addEventListener('scroll', reset, { passive: true })
-    document.documentElement.addEventListener('pointerleave', reset)
-    document.addEventListener('focusin', reset)
-    motion.addEventListener('change', reset)
-    return () => {
-      cancelAnimationFrame(frame)
+    function updateListeners() {
       reset()
+      if (motion.matches) {
+        window.addEventListener('pointermove', pointer, { passive: true })
+        window.addEventListener('scroll', reset, { passive: true })
+        document.documentElement.addEventListener('pointerleave', reset)
+        document.addEventListener('focusin', reset)
+      } else {
+        removeListeners()
+      }
+    }
+
+    function removeListeners() {
       window.removeEventListener('pointermove', pointer)
       window.removeEventListener('scroll', reset)
       document.documentElement.removeEventListener('pointerleave', reset)
       document.removeEventListener('focusin', reset)
-      motion.removeEventListener('change', reset)
+    }
+
+    updateListeners()
+    motion.addEventListener('change', updateListeners)
+    return () => {
+      cancelAnimationFrame(frame)
+      reset()
+      removeListeners()
+      motion.removeEventListener('change', updateListeners)
     }
   }, [])
 

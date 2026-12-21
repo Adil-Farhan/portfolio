@@ -1,9 +1,10 @@
-import Image from 'next/image'
 import CareerTimeline from '@/components/CareerTimeline'
 import CodePreview from '@/components/CodePreview'
+import PortfolioHero from '@/components/PortfolioHero'
 import { stack } from '@/data/experience'
+import { heroImages, personalSummary } from '@/data/profile'
 import { projects } from '@/data/projects'
-import { linkedInUrl, pageMetadata, pageUrl, profileImage, siteUrl } from './site-metadata'
+import { linkedInUrl, pageMetadata, pageUrl, siteUrl } from './site-metadata'
 
 export const metadata = pageMetadata(
   '/',
@@ -20,7 +21,8 @@ const profile = {
     name: 'Adil Farhan',
     jobTitle: 'Senior .NET Engineer and Technical Lead',
     url: pageUrl('/'),
-    image: siteUrl + profileImage.src,
+    image: siteUrl + heroImages.lead.webp,
+    description: personalSummary,
     sameAs: [linkedInUrl],
   },
 }
@@ -36,31 +38,7 @@ export default function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profile).replace(/</g, '\\u003c') }} />
       <div className="hero-surface">
-        <section className="shell hero" aria-labelledby="hero-name">
-          <div className="hero-copy">
-            <p className="eyebrow prompt"><span aria-hidden="true">&gt;_</span> Senior .NET Engineer &amp; Technical Lead</p>
-            <h1 id="hero-name">Adil <span>Farhan</span></h1>
-            <p className="hero-lead">Enterprise .NET systems, from legacy code to modern services.</p>
-            <p className="intro-copy">I design C# and ASP.NET Core backends, lead modernization work, and build RAG prototypes that retrieve relevant passages from your documents.</p>
-            <p className="hero-terminal" aria-hidden="true"><span className="terminal-prompt">$</span> <span className="typing-line">focus: .NET · RAG</span></p>
-            <div className="actions">
-              <a className="primary-action" href="#projects">Explore projects <span aria-hidden="true">↘</span></a>
-              <a className="secondary-action" href="/contact">Get in touch <span aria-hidden="true">↗</span></a>
-              <a className="secondary-action" href="/adil-farhan-resume.pdf" download="Adil-Farhan-Senior-DotNet-Resume.pdf">Download résumé <span aria-hidden="true">↓</span></a>
-            </div>
-          </div>
-          <figure className="hero-portrait">
-            <div className="portrait-frame">
-              <Image
-                {...profileImage}
-                alt="Portrait of Adil Farhan"
-                sizes="(max-width: 780px) 90vw, 410px"
-                preload
-              />
-            </div>
-            <figcaption><span aria-hidden="true">{'//'}</span> Lahore, Pakistan</figcaption>
-          </figure>
-        </section>
+        <PortfolioHero />
         <dl className="shell proof-strip" data-reveal>
           <div><dt>Enterprise software</dt><dd>Since 2017</dd></div>
           <div><dt>Promotion data integration</dt><dd>40% less manual effort</dd></div>

@@ -8,7 +8,10 @@ import { siteUrl } from './site-metadata'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  icons: { icon: '/logo.png', apple: '/logo.png' },
+  icons: {
+    icon: { url: '/site-icons/favicon-v1.png', sizes: '48x48', type: 'image/png' },
+    apple: { url: '/site-icons/apple-touch-v1.png', sizes: '180x180', type: 'image/png' },
+  },
   manifest: '/manifest.json',
 }
 

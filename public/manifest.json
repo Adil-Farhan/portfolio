@@ -4,8 +4,13 @@
   "description": "Portfolio of Adil Farhan, Senior .NET Engineer and Technical Lead.",
   "icons": [
     {
-      "src": "/logo.png",
-      "sizes": "any",
+      "src": "/site-icons/icon-192-v1.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/site-icons/icon-512-v1.png",
+      "sizes": "512x512",
       "type": "image/png"
     }
   ],
