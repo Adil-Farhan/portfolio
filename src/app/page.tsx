@@ -47,17 +47,18 @@ export default function HomePage() {
       </div>
 
       <section className="shell section-block" id="about" aria-labelledby="about-title">
-        <div className="about-grid" data-reveal>
-          <div>
+        <div className="about-grid">
+          <div className="about-copy" data-reveal>
             <p className="eyebrow"><span aria-hidden="true">{'//'}</span> about</p>
             <h2 id="about-title">The work behind the systems</h2>
+            <div className="body-copy">
+              <p>I’m a senior .NET engineer in Lahore, Pakistan. I’ve worked on distributed ERP, hotel booking, and sales and distribution systems. Much of that work starts with an existing system that has to keep serving users while its architecture changes.</p>
+              <p>I work across API design, data integration, and delivery, and help teams make decisions they can maintain. My applied AI work is hands-on prototyping, including a .NET knowledge assistant that retrieves passages from training documents.</p>
+            </div>
+            <a className="secondary-action about-action" href="/about">More about me <span aria-hidden="true">↗</span></a>
           </div>
-          <div className="body-copy">
-            <p>I’m a senior .NET engineer in Lahore, Pakistan. I’ve worked on distributed ERP, hotel booking, and sales and distribution systems. Much of that work starts with an existing system that has to keep serving users while its architecture changes.</p>
-            <p>I work across API design, data integration, and delivery, and help teams make decisions they can maintain. My applied AI work is hands-on prototyping, including a .NET knowledge assistant that retrieves passages from training documents.</p>
-          </div>
+          <div className="about-code" data-reveal><CodePreview /></div>
         </div>
-        <div className="about-code" data-reveal><CodePreview /></div>
       </section>
 
       <section className="shell section-block" id="projects" aria-labelledby="selected-work">
